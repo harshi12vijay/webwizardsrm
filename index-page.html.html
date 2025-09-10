@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebWizards</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Add image in head (for favicon or preview) -->
+<link rel="icon" type="image/png" href="logo.png">
+<!-- Example Open Graph image for social sharing -->
+<meta property="og:image" content="index-background.jpg">
+<style>
+    /* ...existing code... */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #0b1c36;
+    background-color: #9ca5be;
+    background-image: url('index-background.jpg'); /* <-- Add this line */
+    background-repeat: repeat;                   /* or 'no-repeat' */
+    background-size: cover;                      /* or 'contain', or custom size */
+    transition: background-color 0.8s cubic-bezier(0.4,0,0.2,1);
+    animation: movebg 90s infinite;
+}
+/* ...existing code... */
+
+    @keyframes movebg {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    /* New gradient animation for about page */
+    @keyframes gradientBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    
+    /* Header */
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #051d41;
+        padding: 10px 20px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    header img {
+        height: 60px;
+        cursor: pointer;
+    }
+
+    nav {
+        display: flex;
+        gap: 20px;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+    nav a:hover {color: #ffb400;}
+
+    /* Sections */
+    .page {display:none;max-width:1100px;margin:40px auto;padding:20px;}
+    .active {display:block;}
+
+    /* Home */
+    .hero {
+        text-align: center;
+        padding: 120px 20px 60px;
+    }
+
+    .hero h1 {font-size: 3em;margin-bottom: 15px;}
+    .hero p {font-size: 1.2em;margin-bottom: 30px;}
+    .hero button {
+        padding: 12px 25px;
+        font-size: 1.1em;
+        background: #ffb400;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .hero button:hover {background: #ff9500;}
+
+    /* Categories */
+    .categories {
+        margin-top: 50px;
+    }
+
+    .categories h2 {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .categories-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .category-card {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+
+    .category-card:hover {
+        transform: translateY(-5px);
+    }
+
+    /* Form + Ideas */
+    input, textarea {
+        width: 100%;
+        margin: 6px 0;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    textarea {min-height: 60px;}
+
+    button {
+        margin: 5px;
+        padding: 8px 14px;
+        border: none;
+        border-radius: 6px;
+        background: purple;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:hover {background: darkviolet;}
+    
+    .delete-btn {
+        background: crimson;
+        font-size: 12px;
+        padding: 5px 10px;
+        margin-top: 10px;
+    }
+    
+    .delete-btn:hover {background: darkred;}
+
+    /* Ideas grid - 3 per row */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 15px;
+        border-radius: 6px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .time {font-size: 12px;color: #666;margin-top: 8px;}
+    
+    .search-bar {text-align:right;margin-bottom:10px;}
+    
+    .search-bar input {
+        padding: 6px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        width: 220px;
+    }
+
+    /* Contact Form Styling */
+    .contact-form {
+        background-color: #fff;
+        padding: 35px;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 480px;
+        margin: auto;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .contact-form:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
+    }
+
+    .contact-form h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #444;
+    }
+
+    .form-group {margin-bottom: 18px;}
+    
+    .form-group label {display: block;margin-bottom: 6px;font-weight: 600;}
+    
+    .form-group input, .form-group textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+        border-color: #764ba2;
+        box-shadow: 0 0 5px rgba(118, 75, 162, 0.3);
+        outline: none;
+    }
+
+    .form-group textarea {resize: vertical;min-height: 100px;}
+    
+    .form-group button {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(to right, #667eea, #764ba2);
+        color: white;
+        font-size: 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .form-group button:hover {
+        background: linear-gradient(to right, #5a67d8, #6b46c1);
+    }
+    
+    /* New styles for the "About Us" page */
+    #about {
+        background: linear-gradient(120deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+    }
+
+    #about h1 {
+        text-align: center;
+        font-weight: 700;
+        margin: 50px 0 20px;
+        color: #5e17eb;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 2.5rem;
+    }
+
+    #about h2 {
+        text-align: center;
+        font-weight: 700;
+        margin: 40px 0 20px;
+        color: #5e17eb;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    #about .card-box {
+        max-width: 950px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        border-left: 6px solid #5e17eb;
+    }
+
+    #about .card-box h4 {
+        font-weight: 600;
+        margin-top: 25px;
+        font-size: 1.4rem;
+        color: #333;
+    }
+
+    #about .card-box p, #about .card-box ul {
+        color: #555;
+        margin-top: 12px;
+        line-height: 1.8;
+        font-size: 1.05rem;
+    }
+
+    /* Footer */
+    footer {
+        background: #0b1c36;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        margin-top: 40px;
+    }
+    
+    #about-footer {
+        background: #222;
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+        margin-top: 50px;
+        font-size: 0.9rem;
+    }
+
+    /* ...existing code... */
+#tech-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(44,44,44,0.35);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s;
+}
+#tech-modal[style*="display: flex"] {
+    display: flex !important;
+    opacity: 1;
+}
+#tech-modal[style*="display: none"] {
+    opacity: 0;
+}
+/* ...existing code... */
+</style>
+</head>
+<body>
+<header>
+    <a onclick="show('home')">
+        <img src="logo.png" alt="Kidpreneur Logo" style="height:100px;">
+    </a>
+    <nav>
+        <a onclick="show('home')">Home</a>
+        <a onclick="show('about')">About Us</a>
+        <a onclick="show('ideas')">View Ideas</a>
+        <a onclick="show('categories')">Categories</a>
+        <a onclick="show('form')">Submit Idea</a>
+        <a onclick="show('contact')">Contact Us</a>
+    </nav>
+</header>
+<section id="home" class="page active hero" style="background: linear-gradient(120deg, #f8fafc 0%, #e9e4f0 100%); border-radius: 18px; box-shadow: 0 8px 32px rgba(94,23,235,0.06); margin-top: 40px;">
+    <div style="
+    display: inline-block;
+    padding: 32px 38px 28px 38px;
+    background: linear-gradient(120deg, #cdc3d3 0%, #e9e4f0 100%);
+    border-radius: 22px;
+    box-shadow: 0 8px 36px rgba(94,23,235,0.10), 0 2px 0 #ffb40044;
+    border: 4px solid #c5c4c3;
+    margin-bottom: 24px;
+    margin-top: 12px;
+">
+    <h1 style="
+        font-family: 'Poppins', serif;
+        font-size: 3.5em;
+        font-weight: 900;
+        margin-bottom: 10px;
+        letter-spacing: 2.5px;
+        background: linear-gradient(90deg, #e780da 10%, #eb6f64 35%, #4902d8 65%, #71dbfc 95%);
+        background-size: 200% auto;
+        color: #b5ccdf;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shine-move 3.5s linear infinite;
+        text-shadow: 0 4px 32px #6a2fdf55, 0 2px 0 #955de9, 0 0 12px #918a8aea;
+        padding-bottom: 8px;
+        position: relative;
+        z-index: 1;
+    ">
+
+        Welcome to KidEntrepreneur
+        <span style="font-size: 0.7em; font-weight: 400; color: #f1cfcf; letter-spacing: 1px; text-shadow: 0 2px 8px #5e17eb44;">
+            Where Little Dreamers Become Big Doers
+        </span>
+    </h1>
+</div>
+<style>
+@keyframes shine-move {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+</style>
+    <div style="max-width: 520px; margin: 32px auto 48px; background-color: #eee4ed; border-radius: 18px; box-shadow: 0 6px 32px rgba(26, 25, 25, 0.08); padding: 36px 38px; border-left: 7px solid #ffb400; border-right: 7px solid #5e17eb;">
+        <p style="font-size: 1.18em; color: #423b38; margin: 0; font-family: 'Poppins', serif;">
+            Imagine a world where kids aren’t just learning… they’re building.<br>
+            Where ideas blossom into projects, and projects become real ventures.<br>
+            <span style="color:#0a0700;"><b>That’s the world we’re creating — and you’re invited.</b></span>
+        </p>
+    </div>
+
+    <h2 style="font-family: 'Poppins', serif; color: #5e17eb; font-size: 2em; margin-top: 40px;">✨What's New?!</h2>
+    <p style="font-size: 1.15em; color: #444; max-width: 650px; margin: 0 auto 18px;">
+        Every child has a spark of genius inside them.<br>
+        At <strong style="color:#5e17eb;">KidEntrepreneur</strong>, we give them the tools, confidence, and stage to shine.
+    </p>
+    <p style="font-size: 1.13em; color: #555; max-width: 650px; margin: 0 auto 32px;">
+        Entrepreneurship is about imagination, problem-solving, leadership, and courage.<br>
+        <span style="color:#ffb400;">What better time to learn than when you’re young, curious, and fearless?</span>
+    </p>
+    <div style="text-align:center; margin: 32px 0;">
+        <img src="idea-1.png" alt="Kids working on ideas" style="max-width: 420px; width: 100%; border-radius: 16px; box-shadow: 0 4px 24px rgba(94,23,235,0.10);">
+    </div>
+
+
+    <h2 style="font-family: 'Poppins', serif; color: #5e17eb; font-size: 2em; margin-top: 40px;">🚀 How It Works</h2>
+    <ul style="font-size:1.13em; margin: 24px auto 36px; max-width: 540px; text-align: left; line-height: 1.8; background: #f7f7fb; border-radius: 12px; padding: 24px 30px; box-shadow: 0 2px 12px rgba(161,196,253,0.08);">
+        <li><b style="color:#5e17eb;">🧩 Play & Learn</b> — Business basics taught through interactive games, stories, and challenges.</li>
+        <li><b style="color:#5e17eb;">🎨 Create & Build</b> — Kids design projects, from simple crafts to startup-style ideas.</li>
+        <li><b style="color:#5e17eb;">🤝 Connect & Share</b> — Work with teammates, get feedback, and grow together.</li>
+        <li><b style="color:#5e17eb;">🌍 Showcase & Shine</b> — Pitch ideas, celebrate wins, and inspire others.</li>
+    </ul>
+
+    <h2 style="font-family: 'Poppins', serif; color: #5e17eb; font-size: 2em; margin-top: 40px;">🎉 Why It’s Awesome</h2>
+    <ul style="font-size: 1.13em; margin: 24px auto 36px; max-width: 540px; text-align: left; line-height: 1.8; background: #f7f7fb; border-radius: 12px; padding: 24px 30px; box-shadow: 0 2px 12px rgba(255,186,0,0.07);">
+        <li><b style="color:#ffb400;">For Kids</b> &rarr; A playground of creativity, curiosity, and courage.</li>
+        <li><b style="color:#ffb400;">For Parents</b> &rarr; A safe space that builds confidence and life skills.</li>
+        <li><b style="color:#ffb400;">For Teachers/Mentors</b> &rarr; A powerful tool to nurture future leaders.</li>
+    </ul>
+
+    <h2 style="font-family: 'Poppins', serif; color: #5e17eb; font-size: 2em; margin-top: 40px;">🏆 Community Highlights</h2>
+    <p style="font-size: 1.13em; color: #444; max-width: 650px; margin: 0 auto 18px;">
+        From lemonade stands to eco-friendly inventions, kids are already proving they can change the world.<br>
+        Here, their ideas matter, their voices are heard, and their dreams are celebrated.
+    </p>
+    <ul style="font-size: 1.13em; color: #7d5fff; max-width: 540px; margin: 0 auto 36px; background: #fffbe7; border-radius: 10px; padding: 16px 24px;">
+        <li><i>💡 Your child’s big idea could be the next game-changer!</i></li>
+    </ul>
+
+    <h2 style="font-family: 'Poppins', serif; color: #5e17eb; font-size: 2em; margin-top: 40px;">📢 Ready to Begin?</h2>
+    <p style="font-size: 1.18em; color: #222; max-width: 600px; margin: 0 auto 24px;">
+        <b>Are you ready to dream big, build boldly, and shine brightly?</b><br>
+        <i style="color:#ffb400;">The journey starts today — and it starts with you.</i>
+    </p>
+    <div style="text-align:center; margin-bottom: 36px;">
+        <button onclick="show('form')" style="padding: 16px 38px; font-size: 1.18em; background: linear-gradient(90deg,#ffb400 0%,#5e17eb 100%); border: none; border-radius: 10px; color: #fff; font-weight: 700; box-shadow: 0 2px 12px rgba(94,23,235,0.10); transition: background 0.3s;">
+            Start Your Adventure 🚀
+        </button>
+    </div>
+    <div class="categories" style="margin-top: 48px;">
+        <h2 style="color:#301a5c;">Explore Categories</h2>
+        <div class="categories-grid" style="gap: 28px;">
+            <!-- <div class="category-card" style="font-size:1.13em; font-weight:600; border: 1.5px solid #242425; background: #f8fafc;">Technology</div> -->
+            
+            <div id="tech-card" class="category-card" style="font-size:1.13em; font-weight:600; border: 1.5px solid #242425;">Technology</div>
+            <!-- ...existing code... -->
+<div id="tech-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(44,44,44,0.35); z-index:2000; align-items:center; justify-content:center;">
+  <div style="background:#fff; border-radius:14px; max-width:400px; width:90%; padding:32px 28px; box-shadow:0 8px 32px rgba(94,23,235,0.13); position:relative; text-align:center;">
+    <button onclick="document.getElementById('tech-modal').style.display='none'" style="position:absolute; top:12px; right:16px; background:none; border:none; font-size:1.5em; color:#5e17eb; cursor:pointer;">&times;</button>
+    <h2 style="color:#5e17eb; margin-bottom:16px;">Technology</h2>
+    <p style="color:#444; font-size:1.13em;">
+      <b>Invent the Future — One Click at a Time!</b><br>
+      Technology is more than screens and apps — it’s imagination brought to life! Here, kids
+       dive into coding, robotics, and digital creations that solve real problems and open doors
+        to the future. Every click, every idea, and every spark
+       of creativity can turn into the next big invention.
+    </p>
+  </div>
+</div>
+<!-- ...existing code... -->
+            <div id="env-card" class="category-card" style="font-size:1.13em; font-weight:600; border: 1.5px solid #242425; background: #f8fafc;">Environment</div>
+            <div id="env-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(44,44,44,0.35); z-index:2000; align-items:center; justify-content:center;">
+  <div style="background:#fff; border-radius:14px; max-width:400px; width:90%; padding:32px 28px; box-shadow:0 8px 32px rgba(94,23,235,0.13); position:relative; text-align:center;">
+    <button onclick="document.getElementById('env-modal').style.display='none'" style="position:absolute; top:12px; right:16px; background:none; border:none; font-size:1.5em; color:#5e17eb; cursor:pointer;">&times;</button>
+    <h2 style="color:#228B22; margin-bottom:16px;">Environment</h2>
+    <p style="color:#444; font-size:1.13em;">
+      <b>Small Steps, Big Impact!</b><br>
+      Our planet is precious, and kids have the power to protect it. From recycling
+      projects to eco-friendly innovations, this category sparks ideas that keep Earth green and clean. Every tree planted, every drop saved, and every
+       creative solution helps build a brighter tomorrow.
+    </p>
+  </div>
+</div>
+<div id="edu-card" class="category-card" style="font-size:1.13em; font-weight:600; border: 1.5px solid #242425; background: #f8fafc;">Education</div>
+<div id="edu-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(44,44,44,0.35); z-index:2000; align-items:center; justify-content:center;">
+  <div style="background:#fff; border-radius:14px; max-width:400px; width:90%; padding:32px 28px; box-shadow:0 8px 32px rgba(94,23,235,0.13); position:relative; text-align:center;">
+    <button onclick="document.getElementById('edu-modal').style.display='none'" style="position:absolute; top:12px; right:16px; background:none; border:none; font-size:1.5em; color:#5e17eb; cursor:pointer;">&times;</button>
+    <h2 style="color:#0074D9; margin-bottom:16px;">Education</h2>
+    <p style="color:#444; font-size:1.13em;">
+      <b>Learning Today, Leading Tomorrow!</b><br>
+      Education is the key that unlocks every dream. In this space, kids explore creative ways
+       to share knowledge, make learning fun, and inspire others. From tutoring peers to 
+       inventing new learning tools, every project helps build a sma
+      rter, kinder, and more curious world. Because when kids teach, create, and learn together — they don’t just grow, they lead!
+    </p>
+  </div>
+</div>
+<div id="health-card" class="category-card" style="font-size:1.13em; font-weight:600; border: 1.5px solid #242425; background: #f8fafc;">Health</div>            
+<div id="health-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(44,44,44,0.35); z-index:2000; align-items:center; justify-content:center;">
+  <div style="background:#fff; border-radius:14px; max-width:400px; width:90%; padding:32px 28px; box-shadow:0 8px 32px rgba(94,23,235,0.13); position:relative; text-align:center;">
+    <button onclick="document.getElementById('health-modal').style.display='none'" style="position:absolute; top:12px; right:16px; background:none; border:none; font-size:1.5em; color:#5e17eb; cursor:pointer;">&times;</button>
+    <h2 style="color:#e74c3c; margin-bottom:16px;">Health</h2>
+    <p style="color:#444; font-size:1.13em;">
+      <b>Healthy Kids, Happy World!</b><br>
+      Health ideas help everyone feel their best. Think about ways to encourage exercise, healthy eating, mental wellness, or new inventions that make staying healthy fun and easy. Your idea could help classmates, families, or even your whole community live better!
+    </p>
+  </div>
+</div>
+<div id="community-card" class="category-card" style="font-size:1.13em; font-weight:600; border: 1.5px solid #242425; background: #f8fafc;">Community</div>
+<div id="community-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(44,44,44,0.35); z-index:2000; align-items:center; justify-content:center;">
+  <div style="background:#140202; border-radius:14px; max-width:400px; width:90%; padding:32px 28px; box-shadow:0 8px 32px rgba(94,23,235,0.13); position:relative; text-align:center;">
+    <button onclick="document.getElementById('community-modal').style.display='none'" style="position:absolute; top:12px; right:16px; background:none; border:none; font-size:1.5em; color:#5e17eb; cursor:pointer;">&times;</button>
+    <h2 style="color:#764ba2; margin-bottom:16px;">Community</h2>
+    <p style="color:#444; font-size:1.13em;">
+      <b>Better Together!</b><br>
+      Community ideas bring people closer and make neighborhoods stronger. Think about ways to help others, organize events, support local causes, or create spaces where everyone feels welcome. Every act of kindness and teamwork helps build a happier, more connected world!
+    </p>
+  </div>
+</div>
+
+    </div>
+</section>
+<section id="form" class="page">
+    <h2 style="font-family: 'Poppins', serif; color: #5e17eb; font-size: 2em; margin-bottom: 18px;">Submit Your Startup Idea</h2>
+    <form id="ideaForm" style="max-width: 520px; margin: 0 auto; background: #141111; border-radius: 16px; box-shadow: 0 6px 32px rgba(6, 5, 7, 0.06); padding: 36px 38px;">
+        <input id="name" placeholder="Your Name" required style="margin-bottom: 16px; font-size:1.08em;">
+        <input id="age" type="number" placeholder="Age" required style="margin-bottom: 16px; font-size:1.08em;">
+        <input id="school" placeholder="School Name" required style="margin-bottom: 16px; font-size:1.08em;">
+        <input id="title" placeholder="Idea Title" required style="margin-bottom: 16px; font-size:1.08em;">
+        <textarea id="problem" placeholder="Describe the Problem" required style="margin-bottom: 16px; font-size:1.08em;"></textarea>
+        <textarea id="solution" placeholder="Your Solution" required style="margin-bottom: 16px; font-size:1.08em;"></textarea>
+        <input id="audience" placeholder="Target Audience" required style="margin-bottom: 22px; font-size:1.08em;">
+        <button type="submit" style="width:100%; padding: 14px 0; font-size: 1.13em; background: linear-gradient(90deg,#ffb400 0%,#5e17eb 100%); border: none; border-radius: 8px; color: #fff; font-weight: 700; box-shadow: 0 2px 12px rgba(94,23,235,0.10); transition: background 0.3s;">
+            Save Idea
+        </button>
+    </form>
+</section>
+<section id="ideas" class="page">
+    <h2>See What Kids Are Building 🔍</h2>
+    <div class="search-bar">
+        <input id="search" placeholder="Search ideas...">
+    </div>
+    <div id="list" class="grid"></div>
+</section>
+<section id="categories" class="page">
+    <h2 style="font-family: 'Poppins', serif; color: #5e17eb; font-size: 2em; margin-bottom: 24px; text-align:center;">
+        Idea Categories
+    </h2>
+    <div class="categories-grid" style="gap: 28px;">
+        <div id="cat-tech" class="category-card" style="position:relative; cursor:pointer;">
+            <span style="font-size:2em; display:block; margin-bottom:10px;">💻</span>
+            Technology
+            <span title="Learn more" style="position:absolute; top:10px; right:14px; font-size:1.3em; color:#5e17eb; cursor:pointer;" onclick="showCategoryModal('tech')">&#9432;</span>
+        </div>
+        <div id="cat-env" class="category-card" style="position:relative; cursor:pointer;">
+            <span style="font-size:2em; display:block; margin-bottom:10px;">🌱</span>
+            Environment
+            <span title="Learn more" style="position:absolute; top:10px; right:14px; font-size:1.3em; color:#228B22; cursor:pointer;" onclick="showCategoryModal('env')">&#9432;</span>
+        </div>
+        <div id="cat-edu" class="category-card" style="position:relative; cursor:pointer;">
+            <span style="font-size:2em; display:block; margin-bottom:10px;">📚</span>
+            Education
+            <span title="Learn more" style="position:absolute; top:10px; right:14px; font-size:1.3em; color:#0074D9; cursor:pointer;" onclick="showCategoryModal('edu')">&#9432;</span>
+        </div>
+        <div id="cat-health" class="category-card" style="position:relative; cursor:pointer;">
+            <span style="font-size:2em; display:block; margin-bottom:10px;">🩺</span>
+            Health
+            <span title="Learn more" style="position:absolute; top:10px; right:14px; font-size:1.3em; color:#e74c3c; cursor:pointer;" onclick="showCategoryModal('health')">&#9432;</span>
+        </div>
+        <div id="cat-community" class="category-card" style="position:relative; cursor:pointer;">
+            <span style="font-size:2em; display:block; margin-bottom:10px;">🤝</span>
+            Community
+            <span title="Learn more" style="position:absolute; top:10px; right:14px; font-size:1.3em; color:#764ba2; cursor:pointer;" onclick="showCategoryModal('community')">&#9432;</span>
+        </div>
+    </div>
+    <!-- Category Modals -->
+    <div id="cat-modal-bg" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(44,44,44,0.35); z-index:3000; align-items:center; justify-content:center;">
+        <div id="cat-modal-content" style="background:#fff; border-radius:14px; max-width:400px; width:90%; padding:32px 28px; box-shadow:0 8px 32px rgba(94,23,235,0.13); position:relative; text-align:center;">
+            <button onclick="closeCategoryModal()" style="position:absolute; top:12px; right:16px; background:none; border:none; font-size:1.5em; color:#5e17eb; cursor:pointer;">&times;</button>
+            <div id="cat-modal-body"></div>
+        </div>
+    </div>
+    <script>
+        // Category modal content
+        const catModalData = {
+            tech: {
+                icon: "💻",
+                title: "Technology",
+                color: "#5e17eb",
+                desc: "Invent the Future — One Click at a Time!<br>Technology is more than screens and apps — it’s imagination brought to life! Here, kids dive into coding, robotics, and digital creations that solve real problems and open doors to the future."
+            },
+            env: {
+                icon: "🌱",
+                title: "Environment",
+                color: "#228B22",
+                desc: "Small Steps, Big Impact!<br>Our planet is precious, and kids have the power to protect it. From recycling projects to eco-friendly innovations, this category sparks ideas that keep Earth green and clean."
+            },
+            edu: {
+                icon: "📚",
+                title: "Education",
+                color: "#0074D9",
+                desc: "Learning Today, Leading Tomorrow!<br>Education is the key that unlocks every dream. In this space, kids explore creative ways to share knowledge, make learning fun, and inspire others."
+            },
+            health: {
+                icon: "🩺",
+                title: "Health",
+                color: "#e74c3c",
+                desc: "Healthy Kids, Happy World!<br>Health ideas help everyone feel their best. Think about ways to encourage exercise, healthy eating, mental wellness, or new inventions that make staying healthy fun and easy."
+            },
+            community: {
+                icon: "🤝",
+                title: "Community",
+                color: "#764ba2",
+                desc: "Better Together!<br>Community ideas bring people closer and make neighborhoods stronger. Think about ways to help others, organize events, support local causes, or create spaces where everyone feels welcome."
+            }
+        };
+        function showCategoryModal(key) {
+            const data = catModalData[key];
+            document.getElementById('cat-modal-body').innerHTML = `
+                <div style="font-size:2.5em; margin-bottom:10px;">${data.icon}</div>
+                <h2 style="color:${data.color}; margin-bottom:16px;">${data.title}</h2>
+                <p style="color:#444; font-size:1.13em;">${data.desc}</p>
+            `;
+            document.getElementById('cat-modal-bg').style.display = 'flex';
+        }
+        function closeCategoryModal() {
+            document.getElementById('cat-modal-bg').style.display = 'none';
+        }
+    </script>
+    <!-- Image after categories content -->
+    <div style="text-align:center; margin-top:40px;">
+        <img src="idea-2.png" alt="Idea Categories Banner" style="max-width:600px; width:100%; border-radius:16px; box-shadow:0 4px 24px rgba(94,23,235,0.10);">
+    </div>
+</section>
+<section id="about" class="page">
+    <h1>About Us</h1>
+    <section>
+        <h2>🌟 Vision and Mission</h2>
+        <div class="card-box">
+            <h4>🌍 Vision</h4>
+            <p> Our vision is to empower children to unleash their creativity, curiosity, and confidence. We see a future where young innovators are inspired to explore, learn, and create solutions that make a real difference in the world. By nurturing imagination and instilling core values of honesty, perseverance, and compassion, we prepare children to thrive in a rapidly changing, global society. </p>
+            <h4>🚀 Mission</h4>
+            <p> Our mission is to provide a safe, supportive, and inspiring environment where every child is encouraged to dream big and act boldly. We connect children, parents, and educators to collaborate on ideas, share feedback, and celebrate achievements. By blending creativity with learning and real-world skills, we equip children with the tools they need to grow into confident changemakers who are ready for tomorrow. </p>
+        </div>
+    </section>
+    <section>
+        <h2>💡 Why We Started</h2>
+        <div class="card-box">
+            <p> Too many brilliant kid ideas never leave the classroom or their notebooks. We started <strong>Kid Entrepreneur</strong> because we believe children deserve a stage to share their imagination with the world. </p>
+            <p> Our goal was simple: to create a joyful space where young voices are heard, celebrated, and supported. By building this platform, we give children the chance to express themselves, gain confidence, and inspire one another. What started as a small idea has now grown into a global movement where schools, parents, and children unite to celebrate innovation at its earliest spark. </p>
+        </div>
+    </section>
+    <section>
+        <h2>⚙️ How It Works</h2>
+        <div class="card-box">
+            <h4>✏️ 1. Create</h4>
+            <p>Children bring their imagination to life by writing, drawing, or recording videos of their ideas.</p>
+            <h4>📤 2. Share</h4>
+            <p>They publish their projects on our platform in a safe environment monitored by parents and teachers.</p>
+            <h4>💬 3. Feedback & Learning</h4>
+            <p>Kids receive kind, constructive feedback while exploring lessons on creativity, problem-solving, and teamwork.</p>
+            <h4>🏆 4. Showcase</h4>
+            <p>Outstanding projects are featured in events, challenges, and school-wide celebrations, inspiring others to join in.</p>
+        </div>
+    </section>
+    <section>
+        <h2>🌈 Our Values</h2>
+        <div class="card-box">
+            <h4>🎨 Creativity</h4>
+            <p> We believe every child is born with a spark of imagination. At Kid Entrepreneur, we encourage children to explore, invent, and express their ideas freely — whether it’s through art, storytelling, science, or technology. Creativity is the foundation of innovation, and we celebrate every unique perspective. </p>
+            <h4>🤝 Kindness</h4>
+            <p> Our community thrives on respect and positivity. We teach children that kindness is not just about being polite, but about uplifting others, celebrating their success, and offering support when challenges arise. Together, we build a culture where everyone feels welcome and valued. </p>
+            <h4>🔎 Curiosity</h4>
+            <p> Curiosity fuels learning. We encourage kids to ask “why,” to seek answers, and to never stop exploring the world around them. By fostering curiosity, we help them become lifelong learners who aren’t afraid to challenge the unknown and discover new possibilities. </p>
+            <h4>💪 Resilience</h4>
+            <p> Every great idea comes with obstacles. We teach children that mistakes are stepping stones, not setbacks. By embracing resilience, kids learn to keep going, improve their ideas, and grow stronger with every challenge they overcome. </p>
+            <h4>🛡️ Safety</h4>
+            <p> A safe space is the heart of our platform. We prioritize the emotional and digital safety of every child, ensuring that they can share and learn without fear. With clear guidelines, monitored content, and parental involvement, we build an environment where children’s well-being always comes first. </p>
+        </div>
+    </section>
+    <section>
+        <h2>🛡️ Safety & Trust</h2>
+        <div class="card-box">
+            <p> We are committed to keeping <strong>Kid Entrepreneur</strong> a safe space for children worldwide. Every post and interaction follows strict guidelines to protect our community. </p>
+            <ul>
+                <li>✅ All content is reviewed before it is published.</li>
+                <li>✅ Parents oversee accounts for kids under 13.</li>
+                <li>✅ Clear reporting tools keep the space respectful and safe.</li>
+            </ul>
+        </div>
+    </section>
+    <footer id="about-footer">
+        <p>&copy; 2025 Kid Entrepreneur. All rights reserved.</p>
+    </footer>
+</section>
+<section id="contact" class="page">
+    <div class="contact-form">
+        <h2>Contact Us</h2>
+        <form action="mailto:samrithsathish@gmail.com" method="post" enctype="text/plain">
+            <div class="form-group">
+                <label for="cname">Name:</label>
+                <input type="text" id="cname" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="cemail">Email:</label>
+                <input type="email" id="cemail" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="csubject">Subject:</label>
+                <input type="text" id="csubject" name="subject">
+            </div>
+            <div class="form-group">
+                <label for="cmessage">Message:</label>
+                <textarea id="cmessage" name="message" required></textarea>
+            </div>
+            <div class="form-group">
+                <button type="submit">Send</button>
+            </div>
+        </form>
+    </div>
+</section>
+<footer>
+    &copy; 2025 Kidpreneur | All Rights Reserved
+</footer>
+<script>
+    // Switch between pages
+    function show(id) {
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+        if (id === "ideas") loadIdeas();
+    }
+    // Save idea
+    document.getElementById("ideaForm").onsubmit = e => {
+        e.preventDefault();
+        let now = new Date();
+        let time = now.toLocaleDateString() + " " + now.toLocaleTimeString();
+        let idea = {
+            name: getVal("name"),
+            age: getVal("age"),
+            school: getVal("school"),
+            title: getVal("title"),
+            problem: getVal("problem"),
+            solution: getVal("solution"),
+            audience: getVal("audience"),
+            time: time
+        };
+        let ideas = JSON.parse(localStorage.getItem("ideas") || "[]");
+        ideas.push(idea);
+        localStorage.setItem("ideas", JSON.stringify(ideas));
+        alert("Idea saved!");
+        e.target.reset();
+    };
+    function getVal(id) {
+        return document.getElementById(id).value;
+    }
+    // Load ideas
+    function loadIdeas() {
+        let ideas = JSON.parse(localStorage.getItem("ideas") || "[]");
+        let searchText = document.getElementById("search").value.toLowerCase();
+        let list = document.getElementById("list");
+        list.innerHTML = "";
+        let filtered = ideas.filter(i =>
+            i.name.toLowerCase().includes(searchText) ||
+            i.title.toLowerCase().includes(searchText) ||
+            i.problem.toLowerCase().includes(searchText) ||
+            i.solution.toLowerCase().includes(searchText) ||
+            i.audience.toLowerCase().includes(searchText) ||
+            i.school.toLowerCase().includes(searchText)
+        );
+        if (filtered.length === 0) {
+            list.innerHTML = "<p>No matching ideas found.</p>";
+            return;
+        }
+        filtered.slice().reverse().forEach((i, index) => {
+            list.innerHTML += `
+                <div class="card">
+                    <h3>${i.title}</h3>
+                    <p><b>Name:</b> ${i.name} (Age ${i.age}, ${i.school})</p>
+                    <p><b>Problem:</b> ${i.problem}</p>
+                    <p><b>Solution:</b> ${i.solution}</p>
+                    <p><b>Audience:</b> ${i.audience}</p>
+                    <div class="time">${i.time}</div>
+                    <button class="delete-btn" onclick="deleteIdea(${ideas.indexOf(i)})">❌ Delete</button>
+                </div>
+            `;
+        });
+    }
+    // Delete idea
+    function deleteIdea(realIndex) {
+        if (confirm("Are you sure you want to delete this idea?")) {
+            let ideas = JSON.parse(localStorage.getItem("ideas") || "[]");
+            ideas.splice(realIndex, 1);
+            localStorage.setItem("ideas", JSON.stringify(ideas));
+            loadIdeas();
+        }
+    }
+    // Live search
+    document.getElementById("search").oninput = loadIdeas;
+    // ...existing code...
+document.getElementById("tech-card").onclick = function() {
+    document.getElementById("tech-modal").style.display = "flex";
+};
+// ...existing code...
+// ...existing code...
+document.getElementById("env-card").onclick = function() {
+    document.getElementById("env-modal").style.display = "flex";
+};
+// ...existing code...
+// ...existing code...
+document.getElementById("edu-card").onclick = function() {
+    document.getElementById("edu-modal").style.display = "flex";
+};
+// ...existing code...
+// ...existing code...
+document.getElementById("health-card").onclick = function() {
+    document.getElementById("health-modal").style.display = "flex";
+};
+// ...existing code...
+// ...existing code...
+document.getElementById("community-card").onclick = function() {
+    document.getElementById("community-modal").style.display = "flex";
+};
+</script>
+</body>
+</html>
